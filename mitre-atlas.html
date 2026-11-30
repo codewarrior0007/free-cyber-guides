@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MITRE ATLAS: Reference</title>
+<meta name="description" content="A concise reference to the 16 MITRE ATLAS tactics for adversarial threats to AI systems.">
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--text:#14181f;--muted:#546071;--border:#d9dee6;--accent:#0b5fff;--accent-ink:#fff;--brand:#6b3fb3;--focus:#0b5fff;--chip:#eef1f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--surface:#171c25;--text:#e8ecf2;--muted:#9aa6b8;--border:#2a3240;--accent:#6aa0ff;--accent-ink:#0b0f16;--brand:#b79af0;--focus:#6aa0ff;--chip:#222a37}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:28px 20px 64px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+nav.top a{color:var(--muted);text-decoration:none}
+nav.top a[aria-current="page"]{color:var(--text);font-weight:700}
+nav.top a:hover{text-decoration:underline}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.2;margin:0 0 8px}
+h2.sec{font-size:1.25rem;margin:36px 0 10px}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 6px}
+.kicker{font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:22px 0}
+.fact{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px}
+.fact b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.note{border-left:4px solid var(--brand);background:var(--surface);border-radius:0 10px 10px 0;padding:10px 14px;margin:16px 0;color:var(--muted);font-size:.92rem}
+.note strong{color:var(--text)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+input[type=search]{flex:1 1 240px;font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+button{font:inherit;font-size:.875rem;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:7px 12px;border-radius:99px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.count{font-size:.85rem;color:var(--muted)}
+.list{display:grid;gap:10px}
+details.item{background:var(--surface);border:1px solid var(--border);border-radius:12px}
+details.item[hidden]{display:none}
+details.item>summary{cursor:pointer;padding:14px 18px;list-style:none;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+details.item>summary::-webkit-details-marker{display:none}
+details.item>summary::before{content:"\25B8";color:var(--muted);transition:transform .15s}
+details.item[open]>summary::before{transform:rotate(90deg)}
+.id{font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums;white-space:nowrap}
+.name{font-weight:650}
+.chip{font-size:.75rem;background:var(--chip);color:var(--muted);padding:2px 9px;border-radius:99px;margin-left:auto;white-space:nowrap}
+.body{padding:0 18px 16px 18px;color:var(--text)}
+.body p{margin:6px 0;color:var(--muted)}
+.body h3{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.body ul{margin:4px 0 0;padding-left:20px}
+.body li{margin:3px 0}
+.group{font-size:.8rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px}
+.card b{display:block}
+.card span{color:var(--muted);font-size:.92rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--chip)}
+tr:last-child td{border-bottom:0}
+.src{margin:8px 0 0;padding-left:20px}
+.src li{margin:4px 0}
+a{color:var(--accent)}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);text-align:center;font-size:.9rem;font-weight:600;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{body{background:#fff;color:#000}.tools,nav.top{display:none}details.item{break-inside:avoid}details.item>.body{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="AI security guides"><a href="index.html">Overview</a><a href="owasp-llm-top-10.html">OWASP LLM Top 10</a><a href="mitre-atlas.html" aria-current="page">MITRE ATLAS</a><a href="nist-ai-rmf.html">NIST AI RMF</a></nav>
+<header>
+<div class="kicker">MITRE</div>
+<h1>MITRE ATLAS</h1>
+<p class="lead">Adversarial Threat Landscape for Artificial-Intelligence Systems: a living knowledge base of adversary tactics and techniques based on real-world observations and realistic demonstrations of attacks on AI-enabled systems.</p>
+</header>
+<div class="facts"><div class="fact"><b>Maintainer</b>MITRE</div><div class="fact"><b>Data version reviewed</b>2026.07</div><div class="fact"><b>Tactics</b>16</div><div class="fact"><b>Cost</b>Free</div></div><div class="note"><strong>How the tactics are shown.</strong> ATLAS organizes adversary behavior into tactics (the goal), techniques (the method) and real-world case studies, in the style of MITRE ATT&amp;CK. Tactics are not a strict sequence: an adversary can skip, repeat or reorder them. The three groups below are a reading aid added for this page, not an official ATLAS classification. Technique, case-study and mitigation counts change between releases, so they are intentionally left out here.</div><h2 class="sec">Ways to use ATLAS</h2><div class="grid2"><div class="card"><b>Threat modeling</b><span>Walk each tactic against your AI system to find where an attacker could gain access or cause impact.</span></div><div class="card"><b>Red teaming</b><span>Plan AI red-team exercises using documented techniques and case studies.</span></div><div class="card"><b>Detection and response</b><span>Map alerts and playbooks to ATLAS tactics and techniques, alongside ATT&amp;CK.</span></div><div class="card"><b>Reporting</b><span>Share a common vocabulary for AI incidents with colleagues and vendors.</span></div></div><h2 class="sec">The 16 tactics</h2><div class="tools"><label class="sr" for="q">Search</label><input id="q" type="search" placeholder="Search tactics, e.g. exfiltration, AML.TA0004" autocomplete="off"><button type="button" id="toggle" data-open="false">Expand all</button><span class="count" id="cnt" aria-live="polite"></span></div><div class="group">Prepare</div><div class="list"><details class="item" data-text="aml.ta0002 reconnaissance gathering information about an organization&#x27;s ai capabilities, systems and research to plan an operation. prepare"><summary><span class="id">AML.TA0002</span><span class="name">Reconnaissance</span></summary><div class="body"><p>Gathering information about an organization&#x27;s AI capabilities, systems and research to plan an operation.</p></div></details><details class="item" data-text="aml.ta0003 resource development creating, buying or stealing ai artifacts, infrastructure, accounts or capabilities to support attacks. prepare"><summary><span class="id">AML.TA0003</span><span class="name">Resource Development</span></summary><div class="body"><p>Creating, buying or stealing AI artifacts, infrastructure, accounts or capabilities to support attacks.</p></div></details><details class="item" data-text="aml.ta0000 ai model access gaining some level of access to a model, ranging from knowledge of it to direct access to the model or its hosting environment. prepare"><summary><span class="id">AML.TA0000</span><span class="name">AI Model Access</span></summary><div class="body"><p>Gaining some level of access to a model, ranging from knowledge of it to direct access to the model or its hosting environment.</p></div></details><details class="item" data-text="aml.ta0001 ai attack staging using knowledge of and access to the target to tailor the attack, for example with proxy models, poisoning or crafted inputs. prepare"><summary><span class="id">AML.TA0001</span><span class="name">AI Attack Staging</span></summary><div class="body"><p>Using knowledge of and access to the target to tailor the attack, for example with proxy models, poisoning or crafted inputs.</p></div></details></div><div class="group">Get in and expand</div><div class="list"><details class="item" data-text="aml.ta0004 initial access entry vectors used to gain a first foothold in an ai system or its surrounding environment. get in and expand"><summary><span class="id">AML.TA0004</span><span class="name">Initial Access</span></summary><div class="body"><p>Entry vectors used to gain a first foothold in an AI system or its surrounding environment.</p></div></details><details class="item" data-text="aml.ta0005 execution running adversary-controlled code, often embedded in ai artifacts or software. get in and expand"><summary><span class="id">AML.TA0005</span><span class="name">Execution</span></summary><div class="body"><p>Running adversary-controlled code, often embedded in AI artifacts or software.</p></div></details><details class="item" data-text="aml.ta0006 persistence maintaining access, for example through modified ai artifacts such as poisoned data or manipulated models. get in and expand"><summary><span class="id">AML.TA0006</span><span class="name">Persistence</span></summary><div class="body"><p>Maintaining access, for example through modified AI artifacts such as poisoned data or manipulated models.</p></div></details><details class="item" data-text="aml.ta0012 privilege escalation gaining higher-level permissions by abusing weaknesses, misconfigurations or vulnerabilities. get in and expand"><summary><span class="id">AML.TA0012</span><span class="name">Privilege Escalation</span></summary><div class="body"><p>Gaining higher-level permissions by abusing weaknesses, misconfigurations or vulnerabilities.</p></div></details><details class="item" data-text="aml.ta0007 defense evasion avoiding detection, including detection by ai-enabled security software. get in and expand"><summary><span class="id">AML.TA0007</span><span class="name">Defense Evasion</span></summary><div class="body"><p>Avoiding detection, including detection by AI-enabled security software.</p></div></details><details class="item" data-text="aml.ta0013 credential access stealing account names, passwords or other credentials. get in and expand"><summary><span class="id">AML.TA0013</span><span class="name">Credential Access</span></summary><div class="body"><p>Stealing account names, passwords or other credentials.</p></div></details><details class="item" data-text="aml.ta0008 discovery learning about the ai environment and what can be controlled after gaining entry. get in and expand"><summary><span class="id">AML.TA0008</span><span class="name">Discovery</span></summary><div class="body"><p>Learning about the AI environment and what can be controlled after gaining entry.</p></div></details><details class="item" data-text="aml.ta0015 lateral movement moving through the environment toward ai operations infrastructure and ai agents, which often hold elevated permissions. get in and expand"><summary><span class="id">AML.TA0015</span><span class="name">Lateral Movement</span></summary><div class="body"><p>Moving through the environment toward AI operations infrastructure and AI agents, which often hold elevated permissions.</p></div></details></div><div class="group">Achieve the goal</div><div class="list"><details class="item" data-text="aml.ta0009 collection gathering ai artifacts and related information from repositories, registries and object stores. achieve the goal"><summary><span class="id">AML.TA0009</span><span class="name">Collection</span></summary><div class="body"><p>Gathering AI artifacts and related information from repositories, registries and object stores.</p></div></details><details class="item" data-text="aml.ta0014 command and control communicating with compromised ai systems while blending into normal traffic. achieve the goal"><summary><span class="id">AML.TA0014</span><span class="name">Command and Control</span></summary><div class="body"><p>Communicating with compromised AI systems while blending into normal traffic.</p></div></details><details class="item" data-text="aml.ta0010 exfiltration stealing ai artifacts or information about the ai system. achieve the goal"><summary><span class="id">AML.TA0010</span><span class="name">Exfiltration</span></summary><div class="body"><p>Stealing AI artifacts or information about the AI system.</p></div></details><details class="item" data-text="aml.ta0011 impact manipulating, interrupting or destroying ai systems and data, or eroding confidence in them. achieve the goal"><summary><span class="id">AML.TA0011</span><span class="name">Impact</span></summary><div class="body"><p>Manipulating, interrupting or destroying AI systems and data, or eroding confidence in them.</p></div></details></div><h2 class="sec">Official sources</h2><ul class="src"><li><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a></li><li><a href="https://atlas.mitre.org/navigator" target="_blank" rel="noopener noreferrer">ATLAS Navigator</a></li><li><a href="https://atlas.mitre.org/pdf-files/MITRE_ATLAS_Fact_Sheet.pdf" target="_blank" rel="noopener noreferrer">ATLAS fact sheet (PDF)</a></li><li><a href="https://atlas.mitre.org/atlas-data/dist/v6/ATLAS-2026.07.yaml" target="_blank" rel="noopener noreferrer">ATLAS data file, version 2026.07 (YAML)</a></li></ul>
+<footer>Aqeel Khan | Cybersecurity | <a href="https://github.com/codewarrior0007" target="_blank" rel="noopener noreferrer">github.com/codewarrior0007</a></footer>
+</div>
+<script>
+(function(){
+  var items=[].slice.call(document.querySelectorAll('details.item'));
+  var q=document.getElementById('q'), cnt=document.getElementById('cnt');
+  var all=document.getElementById('toggle');
+  if(!items.length) return;
+  function apply(){
+    var t=(q?q.value:'').toLowerCase().trim(), n=0;
+    items.forEach(function(d){
+      var m=!t||d.getAttribute('data-text').indexOf(t)!==-1;
+      d.hidden=!m; if(m) n++;
+    });
+    if(cnt) cnt.textContent=n+' of '+items.length+' shown';
+  }
+  if(q) q.addEventListener('input',apply);
+  if(all) all.addEventListener('click',function(){
+    var open=all.getAttribute('data-open')!=='true';
+    items.forEach(function(d){ if(!d.hidden) d.open=open; });
+    all.setAttribute('data-open',open?'true':'false');
+    all.textContent=open?'Collapse all':'Expand all';
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

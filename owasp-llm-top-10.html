@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OWASP Top 10 for LLM Applications: Reference</title>
+<meta name="description" content="A concise reference to the OWASP Top 10 for LLM Applications with defender-focused notes.">
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--text:#14181f;--muted:#546071;--border:#d9dee6;--accent:#0b5fff;--accent-ink:#fff;--brand:#8a5a00;--focus:#0b5fff;--chip:#eef1f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--surface:#171c25;--text:#e8ecf2;--muted:#9aa6b8;--border:#2a3240;--accent:#6aa0ff;--accent-ink:#0b0f16;--brand:#f0b955;--focus:#6aa0ff;--chip:#222a37}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:28px 20px 64px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+nav.top a{color:var(--muted);text-decoration:none}
+nav.top a[aria-current="page"]{color:var(--text);font-weight:700}
+nav.top a:hover{text-decoration:underline}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.2;margin:0 0 8px}
+h2.sec{font-size:1.25rem;margin:36px 0 10px}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 6px}
+.kicker{font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:22px 0}
+.fact{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px}
+.fact b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.note{border-left:4px solid var(--brand);background:var(--surface);border-radius:0 10px 10px 0;padding:10px 14px;margin:16px 0;color:var(--muted);font-size:.92rem}
+.note strong{color:var(--text)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+input[type=search]{flex:1 1 240px;font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+button{font:inherit;font-size:.875rem;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:7px 12px;border-radius:99px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.count{font-size:.85rem;color:var(--muted)}
+.list{display:grid;gap:10px}
+details.item{background:var(--surface);border:1px solid var(--border);border-radius:12px}
+details.item[hidden]{display:none}
+details.item>summary{cursor:pointer;padding:14px 18px;list-style:none;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+details.item>summary::-webkit-details-marker{display:none}
+details.item>summary::before{content:"\25B8";color:var(--muted);transition:transform .15s}
+details.item[open]>summary::before{transform:rotate(90deg)}
+.id{font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums;white-space:nowrap}
+.name{font-weight:650}
+.chip{font-size:.75rem;background:var(--chip);color:var(--muted);padding:2px 9px;border-radius:99px;margin-left:auto;white-space:nowrap}
+.body{padding:0 18px 16px 18px;color:var(--text)}
+.body p{margin:6px 0;color:var(--muted)}
+.body h3{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.body ul{margin:4px 0 0;padding-left:20px}
+.body li{margin:3px 0}
+.group{font-size:.8rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px}
+.card b{display:block}
+.card span{color:var(--muted);font-size:.92rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--chip)}
+tr:last-child td{border-bottom:0}
+.src{margin:8px 0 0;padding-left:20px}
+.src li{margin:4px 0}
+a{color:var(--accent)}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);text-align:center;font-size:.9rem;font-weight:600;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{body{background:#fff;color:#000}.tools,nav.top{display:none}details.item{break-inside:avoid}details.item>.body{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="AI security guides"><a href="index.html">Overview</a><a href="owasp-llm-top-10.html" aria-current="page">OWASP LLM Top 10</a><a href="mitre-atlas.html">MITRE ATLAS</a><a href="nist-ai-rmf.html">NIST AI RMF</a></nav>
+<header>
+<div class="kicker">OWASP GenAI Security Project</div>
+<h1>OWASP Top 10 for LLM Applications</h1>
+<p class="lead">A community-maintained ranking of the most serious security risks in applications built on large language models. Use it as a shared vocabulary for design reviews, threat modeling and testing.</p>
+</header>
+<div class="facts"><div class="fact"><b>Maintainer</b>OWASP GenAI Security Project</div><div class="fact"><b>Edition shown</b>2026 (10 risks)</div><div class="fact"><b>Previous edition</b>2025 (10 risks)</div><div class="fact"><b>Cost</b>Free</div></div><div class="note"><strong>Verify before relying on details.</strong> The risk names and short definitions below follow the official 2026 page. On that page the download buttons still pointed at the 2025 guide at the time of review, and the page itself shows no side-by-side comparison. The "2025 position" labels come from published comparisons of the two lists, and the defender-focus bullets are general practice summaries written for this page, not OWASP text. Check the official guide for authoritative wording.</div><h2 class="sec">The ten risks</h2><div class="tools"><label class="sr" for="q">Search</label><input id="q" type="search" placeholder="Search risks, e.g. agent, RAG, secrets" autocomplete="off"><button type="button" id="toggle" data-open="false">Expand all</button><span class="count" id="cnt" aria-live="polite"></span></div><div class="list"><details class="item" data-text="llm01:2026 prompt injection 2025: llm01 (same) crafted input changes how the model behaves in ways the builder did not intend. the input can arrive directly from a user or indirectly through anything the model reads, such as web pages, documents, tool output or stored memory. treat every piece of content the model reads as untrusted, not only the user&#x27;s prompt. limit what the model can do if it is manipulated: least-privilege tools, scoped data access. require human approval before sensitive or irreversible actions. include adversarial and indirect-injection cases in testing."><summary><span class="id">LLM01:2026</span><span class="name">Prompt Injection</span><span class="chip">2025: LLM01 (same)</span></summary><div class="body"><p>Crafted input changes how the model behaves in ways the builder did not intend. The input can arrive directly from a user or indirectly through anything the model reads, such as web pages, documents, tool output or stored memory.</p><h3>Defender focus</h3><ul><li>Treat every piece of content the model reads as untrusted, not only the user&#x27;s prompt.</li><li>Limit what the model can do if it is manipulated: least-privilege tools, scoped data access.</li><li>Require human approval before sensitive or irreversible actions.</li><li>Include adversarial and indirect-injection cases in testing.</li></ul></div></details><details class="item" data-text="llm02:2026 sensitive information disclosure 2025: llm02 (same) an llm-integrated system leaks confidential, personal or proprietary data, through responses, tool calls, logs or retrieval components. minimize the sensitive data placed in prompts, context windows and retrieval stores. enforce access control outside the model, per user and per document. redact or filter outputs and logs; set retention limits. classify data before it reaches the ai pipeline."><summary><span class="id">LLM02:2026</span><span class="name">Sensitive Information Disclosure</span><span class="chip">2025: LLM02 (same)</span></summary><div class="body"><p>An LLM-integrated system leaks confidential, personal or proprietary data, through responses, tool calls, logs or retrieval components.</p><h3>Defender focus</h3><ul><li>Minimize the sensitive data placed in prompts, context windows and retrieval stores.</li><li>Enforce access control outside the model, per user and per document.</li><li>Redact or filter outputs and logs; set retention limits.</li><li>Classify data before it reaches the AI pipeline.</li></ul></div></details><details class="item" data-text="llm03:2026 excessive agency 2025: llm06 (up 3) llm-based systems are given more autonomy, functions or permissions than their task needs, so a mistaken or manipulated output can cause real-world impact. expose the smallest set of tools and permissions the task requires. use scoped, short-lived credentials and authorize each action in the downstream system. gate high-impact actions behind approval and keep audit trails. apply rate limits and boundaries to agent loops."><summary><span class="id">LLM03:2026</span><span class="name">Excessive Agency</span><span class="chip">2025: LLM06 (up 3)</span></summary><div class="body"><p>LLM-based systems are given more autonomy, functions or permissions than their task needs, so a mistaken or manipulated output can cause real-world impact.</p><h3>Defender focus</h3><ul><li>Expose the smallest set of tools and permissions the task requires.</li><li>Use scoped, short-lived credentials and authorize each action in the downstream system.</li><li>Gate high-impact actions behind approval and keep audit trails.</li><li>Apply rate limits and boundaries to agent loops.</li></ul></div></details><details class="item" data-text="llm04:2026 supply chain 2025: llm03 (down 1) risk that comes from the components an llm system depends on: models, datasets, libraries, plugins, tools and hosting services. keep an inventory of models, datasets and dependencies (an ai bill of materials). verify the source and integrity of downloaded models and packages; pin versions. review third-party tools, connectors and agent servers before enabling them. scan and monitor dependencies continuously."><summary><span class="id">LLM04:2026</span><span class="name">Supply Chain</span><span class="chip">2025: LLM03 (down 1)</span></summary><div class="body"><p>Risk that comes from the components an LLM system depends on: models, datasets, libraries, plugins, tools and hosting services.</p><h3>Defender focus</h3><ul><li>Keep an inventory of models, datasets and dependencies (an AI bill of materials).</li><li>Verify the source and integrity of downloaded models and packages; pin versions.</li><li>Review third-party tools, connectors and agent servers before enabling them.</li><li>Scan and monitor dependencies continuously.</li></ul></div></details><details class="item" data-text="llm05:2026 data and model poisoning 2025: llm04 (down 1) attacks that corrupt training, fine-tuning, embedding or other data so the model&#x27;s behavior is degraded, biased or backdoored. track data provenance and restrict who and what can write to training and retrieval data. validate and anomaly-check datasets before use. evaluate and red-team models before release; watch for behavior drift. protect the pipelines that build and update models."><summary><span class="id">LLM05:2026</span><span class="name">Data and Model Poisoning</span><span class="chip">2025: LLM04 (down 1)</span></summary><div class="body"><p>Attacks that corrupt training, fine-tuning, embedding or other data so the model&#x27;s behavior is degraded, biased or backdoored.</p><h3>Defender focus</h3><ul><li>Track data provenance and restrict who and what can write to training and retrieval data.</li><li>Validate and anomaly-check datasets before use.</li><li>Evaluate and red-team models before release; watch for behavior drift.</li><li>Protect the pipelines that build and update models.</li></ul></div></details><details class="item" data-text="llm06:2026 unbounded consumption 2025: llm10 (up 4) applications allow excessive or uncontrolled resource use, such as runaway requests, oversized inputs or spiraling usage costs. set rate limits, quotas and per-tenant budgets. cap input size, context length, output length and tool-call depth. add timeouts and cost alerts; monitor for abnormal usage."><summary><span class="id">LLM06:2026</span><span class="name">Unbounded Consumption</span><span class="chip">2025: LLM10 (up 4)</span></summary><div class="body"><p>Applications allow excessive or uncontrolled resource use, such as runaway requests, oversized inputs or spiraling usage costs.</p><h3>Defender focus</h3><ul><li>Set rate limits, quotas and per-tenant budgets.</li><li>Cap input size, context length, output length and tool-call depth.</li><li>Add timeouts and cost alerts; monitor for abnormal usage.</li></ul></div></details><details class="item" data-text="llm07:2026 misinformation 2025: llm09 (up 2) the model or application produces incorrect or misleading information that users or downstream systems may trust. ground answers in trusted sources and show where they came from. verify high-stakes outputs and keep a human in the loop. communicate uncertainty and limitations in the interface. test for factual accuracy on your own use cases."><summary><span class="id">LLM07:2026</span><span class="name">Misinformation</span><span class="chip">2025: LLM09 (up 2)</span></summary><div class="body"><p>The model or application produces incorrect or misleading information that users or downstream systems may trust.</p><h3>Defender focus</h3><ul><li>Ground answers in trusted sources and show where they came from.</li><li>Verify high-stakes outputs and keep a human in the loop.</li><li>Communicate uncertainty and limitations in the interface.</li><li>Test for factual accuracy on your own use cases.</li></ul></div></details><details class="item" data-text="llm08:2026 hidden context exposure 2025: llm07, system prompt leakage (renamed) unauthorized parties extract, infer or reconstruct hidden context, such as system prompts and other instructions the application keeps from the user. assume hidden prompts can be extracted; never put secrets or credentials in them. enforce security rules in code and infrastructure, not only in prompt wording. review what internal logic or data the hidden context reveals if exposed."><summary><span class="id">LLM08:2026</span><span class="name">Hidden Context Exposure</span><span class="chip">2025: LLM07, System Prompt Leakage (renamed)</span></summary><div class="body"><p>Unauthorized parties extract, infer or reconstruct hidden context, such as system prompts and other instructions the application keeps from the user.</p><h3>Defender focus</h3><ul><li>Assume hidden prompts can be extracted; never put secrets or credentials in them.</li><li>Enforce security rules in code and infrastructure, not only in prompt wording.</li><li>Review what internal logic or data the hidden context reveals if exposed.</li></ul></div></details><details class="item" data-text="llm09:2026 vector and embedding weaknesses 2025: llm08 (down 1) vector stores and embedding components introduce their own security risks in retrieval-augmented applications. apply per-user and per-tenant access control at retrieval time. validate and review content before it is embedded and indexed. monitor retrieval behavior and protect the vector database like any data store."><summary><span class="id">LLM09:2026</span><span class="name">Vector and Embedding Weaknesses</span><span class="chip">2025: LLM08 (down 1)</span></summary><div class="body"><p>Vector stores and embedding components introduce their own security risks in retrieval-augmented applications.</p><h3>Defender focus</h3><ul><li>Apply per-user and per-tenant access control at retrieval time.</li><li>Validate and review content before it is embedded and indexed.</li><li>Monitor retrieval behavior and protect the vector database like any data store.</li></ul></div></details><details class="item" data-text="llm10:2026 improper output handling 2025: llm05 (down 5) model output is passed to downstream components without enough validation or sanitization, which can enable injection-style attacks against those components. treat model output as untrusted input to whatever consumes it. validate against schemas; encode or escape for the destination context. use parameterized queries and sandbox any generated code."><summary><span class="id">LLM10:2026</span><span class="name">Improper Output Handling</span><span class="chip">2025: LLM05 (down 5)</span></summary><div class="body"><p>Model output is passed to downstream components without enough validation or sanitization, which can enable injection-style attacks against those components.</p><h3>Defender focus</h3><ul><li>Treat model output as untrusted input to whatever consumes it.</li><li>Validate against schemas; encode or escape for the destination context.</li><li>Use parameterized queries and sandbox any generated code.</li></ul></div></details></div><h2 class="sec">Official sources</h2><ul class="src"><li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP Top 10 for LLM Applications (latest list)</a></li><li><a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" target="_blank" rel="noopener noreferrer">2026 edition page</a></li><li><a href="https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/" target="_blank" rel="noopener noreferrer">2025 edition</a></li></ul>
+<footer>Aqeel Khan | Cybersecurity | <a href="https://github.com/codewarrior0007" target="_blank" rel="noopener noreferrer">github.com/codewarrior0007</a></footer>
+</div>
+<script>
+(function(){
+  var items=[].slice.call(document.querySelectorAll('details.item'));
+  var q=document.getElementById('q'), cnt=document.getElementById('cnt');
+  var all=document.getElementById('toggle');
+  if(!items.length) return;
+  function apply(){
+    var t=(q?q.value:'').toLowerCase().trim(), n=0;
+    items.forEach(function(d){
+      var m=!t||d.getAttribute('data-text').indexOf(t)!==-1;
+      d.hidden=!m; if(m) n++;
+    });
+    if(cnt) cnt.textContent=n+' of '+items.length+' shown';
+  }
+  if(q) q.addEventListener('input',apply);
+  if(all) all.addEventListener('click',function(){
+    var open=all.getAttribute('data-open')!=='true';
+    items.forEach(function(d){ if(!d.hidden) d.open=open; });
+    all.setAttribute('data-open',open?'true':'false');
+    all.textContent=open?'Collapse all':'Expand all';
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

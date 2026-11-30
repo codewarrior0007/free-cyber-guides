@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIST AI Risk Management Framework: Reference</title>
+<meta name="description" content="A concise reference to the NIST AI RMF core functions, trustworthiness characteristics and the Generative AI Profile.">
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--text:#14181f;--muted:#546071;--border:#d9dee6;--accent:#0b5fff;--accent-ink:#fff;--brand:#1c6e5a;--focus:#0b5fff;--chip:#eef1f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--surface:#171c25;--text:#e8ecf2;--muted:#9aa6b8;--border:#2a3240;--accent:#6aa0ff;--accent-ink:#0b0f16;--brand:#5ec8ad;--focus:#6aa0ff;--chip:#222a37}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:28px 20px 64px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+nav.top a{color:var(--muted);text-decoration:none}
+nav.top a[aria-current="page"]{color:var(--text);font-weight:700}
+nav.top a:hover{text-decoration:underline}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.2;margin:0 0 8px}
+h2.sec{font-size:1.25rem;margin:36px 0 10px}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 6px}
+.kicker{font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:22px 0}
+.fact{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px}
+.fact b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.note{border-left:4px solid var(--brand);background:var(--surface);border-radius:0 10px 10px 0;padding:10px 14px;margin:16px 0;color:var(--muted);font-size:.92rem}
+.note strong{color:var(--text)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+input[type=search]{flex:1 1 240px;font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+button{font:inherit;font-size:.875rem;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:7px 12px;border-radius:99px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.count{font-size:.85rem;color:var(--muted)}
+.list{display:grid;gap:10px}
+details.item{background:var(--surface);border:1px solid var(--border);border-radius:12px}
+details.item[hidden]{display:none}
+details.item>summary{cursor:pointer;padding:14px 18px;list-style:none;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+details.item>summary::-webkit-details-marker{display:none}
+details.item>summary::before{content:"\25B8";color:var(--muted);transition:transform .15s}
+details.item[open]>summary::before{transform:rotate(90deg)}
+.id{font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums;white-space:nowrap}
+.name{font-weight:650}
+.chip{font-size:.75rem;background:var(--chip);color:var(--muted);padding:2px 9px;border-radius:99px;margin-left:auto;white-space:nowrap}
+.body{padding:0 18px 16px 18px;color:var(--text)}
+.body p{margin:6px 0;color:var(--muted)}
+.body h3{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.body ul{margin:4px 0 0;padding-left:20px}
+.body li{margin:3px 0}
+.group{font-size:.8rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px}
+.card b{display:block}
+.card span{color:var(--muted);font-size:.92rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--chip)}
+tr:last-child td{border-bottom:0}
+.src{margin:8px 0 0;padding-left:20px}
+.src li{margin:4px 0}
+a{color:var(--accent)}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);text-align:center;font-size:.9rem;font-weight:600;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{body{background:#fff;color:#000}.tools,nav.top{display:none}details.item{break-inside:avoid}details.item>.body{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="AI security guides"><a href="index.html">Overview</a><a href="owasp-llm-top-10.html">OWASP LLM Top 10</a><a href="mitre-atlas.html">MITRE ATLAS</a><a href="nist-ai-rmf.html" aria-current="page">NIST AI RMF</a></nav>
+<header>
+<div class="kicker">NIST</div>
+<h1>NIST AI Risk Management Framework</h1>
+<p class="lead">A voluntary framework for building trustworthiness into the design, development, use and evaluation of AI products, services and systems, organized around four functions: Govern, Map, Measure and Manage.</p>
+</header>
+<div class="facts"><div class="fact"><b>Publisher</b>NIST</div><div class="fact"><b>AI RMF 1.0 released</b>January 26, 2023</div><div class="fact"><b>Use</b>Voluntary</div><div class="fact"><b>Cost</b>Free</div></div><div class="note"><strong>Revision in progress.</strong> NIST states that AI RMF 1.0 is being revised, following a July 2025 White House AI Action Plan that tasked NIST with revising it. The content below reflects AI RMF 1.0 and the July 2024 Generative AI Profile. Check the NIST AI Resource Center for the current text before citing specifics. Category wording is condensed from the framework.</div><h2 class="sec">The four core functions</h2><p class="lead">Govern is cross-cutting and informs the other three. After governance is in place, most users start with Map, then continue to Measure and Manage.</p><div class="tools"><label class="sr" for="q">Search</label><input id="q" type="search" placeholder="Search the core, e.g. third-party, accountability" autocomplete="off"><button type="button" id="toggle" data-open="false">Expand all</button><span class="count" id="cnt" aria-live="polite"></span></div><div class="list"><details class="item" data-text="govern govern 6 categories builds a risk-management culture and sets the policies, processes and accountability that support the other functions. it applies across the whole ai lifecycle. govern 1: policies and practices for mapping, measuring and managing ai risk are in place and followed govern 2: accountability structures empower, assign responsibility to and train the right teams govern 3: workforce diversity, equity, inclusion and accessibility are prioritized in risk work govern 4: teams are committed to a culture that considers and communicates ai risk govern 5: processes enable meaningful engagement with relevant ai actors govern 6: policies address risks from third-party software, data and supply chains"><summary><span class="id">GOVERN</span><span class="name">Govern</span><span class="chip">6 categories</span></summary><div class="body"><p>Builds a risk-management culture and sets the policies, processes and accountability that support the other functions. It applies across the whole AI lifecycle.</p><h3>Categories</h3><ul><li>GOVERN 1: Policies and practices for mapping, measuring and managing AI risk are in place and followed</li><li>GOVERN 2: Accountability structures empower, assign responsibility to and train the right teams</li><li>GOVERN 3: Workforce diversity, equity, inclusion and accessibility are prioritized in risk work</li><li>GOVERN 4: Teams are committed to a culture that considers and communicates AI risk</li><li>GOVERN 5: Processes enable meaningful engagement with relevant AI actors</li><li>GOVERN 6: Policies address risks from third-party software, data and supply chains</li></ul></div></details><details class="item" data-text="map map 5 categories establishes the context needed to frame ai risks. its outcomes are the basis for measure and manage and inform an initial go or no-go decision. map 1: context for the ai system is established and understood map 2: the ai system is categorized map 3: capabilities, targeted uses, goals and expected benefits and costs are understood against benchmarks map 4: risks and benefits are mapped for all components, including third-party software and data map 5: impacts on individuals, communities, organizations and society are characterized"><summary><span class="id">MAP</span><span class="name">Map</span><span class="chip">5 categories</span></summary><div class="body"><p>Establishes the context needed to frame AI risks. Its outcomes are the basis for Measure and Manage and inform an initial go or no-go decision.</p><h3>Categories</h3><ul><li>MAP 1: Context for the AI system is established and understood</li><li>MAP 2: The AI system is categorized</li><li>MAP 3: Capabilities, targeted uses, goals and expected benefits and costs are understood against benchmarks</li><li>MAP 4: Risks and benefits are mapped for all components, including third-party software and data</li><li>MAP 5: Impacts on individuals, communities, organizations and society are characterized</li></ul></div></details><details class="item" data-text="measure measure 4 categories uses quantitative, qualitative or mixed methods to analyze, assess, benchmark and monitor ai risks and their impacts. measure 1: appropriate methods and metrics are identified and applied measure 2: ai systems are evaluated for trustworthy characteristics measure 3: mechanisms track identified ai risks over time measure 4: feedback on the effectiveness of measurement is gathered and assessed"><summary><span class="id">MEASURE</span><span class="name">Measure</span><span class="chip">4 categories</span></summary><div class="body"><p>Uses quantitative, qualitative or mixed methods to analyze, assess, benchmark and monitor AI risks and their impacts.</p><h3>Categories</h3><ul><li>MEASURE 1: Appropriate methods and metrics are identified and applied</li><li>MEASURE 2: AI systems are evaluated for trustworthy characteristics</li><li>MEASURE 3: Mechanisms track identified AI risks over time</li><li>MEASURE 4: Feedback on the effectiveness of measurement is gathered and assessed</li></ul></div></details><details class="item" data-text="manage manage 4 categories allocates resources to mapped and measured risks on a regular basis and plans responses, recovery and communication for incidents and events. manage 1: risks from map and measure are prioritized, responded to and managed manage 2: strategies maximize benefits and minimize negative impacts, informed by relevant ai actors manage 3: risks and benefits from third-party entities are managed manage 4: risk treatment, response, recovery and communication plans are documented and monitored"><summary><span class="id">MANAGE</span><span class="name">Manage</span><span class="chip">4 categories</span></summary><div class="body"><p>Allocates resources to mapped and measured risks on a regular basis and plans responses, recovery and communication for incidents and events.</p><h3>Categories</h3><ul><li>MANAGE 1: Risks from Map and Measure are prioritized, responded to and managed</li><li>MANAGE 2: Strategies maximize benefits and minimize negative impacts, informed by relevant AI actors</li><li>MANAGE 3: Risks and benefits from third-party entities are managed</li><li>MANAGE 4: Risk treatment, response, recovery and communication plans are documented and monitored</li></ul></div></details></div><h2 class="sec">Seven characteristics of trustworthy AI</h2><div class="grid2"><div class="card"><b>Valid and reliable</b><span>Performs correctly and consistently, including in new settings and over time.</span></div><div class="card"><b>Safe</b><span>Does not endanger people, property or the environment.</span></div><div class="card"><b>Secure and resilient</b><span>Resists attacks and misuse and recovers or degrades gracefully after disruption.</span></div><div class="card"><b>Accountable and transparent</b><span>Responsibility for outcomes is clear and appropriate information is available.</span></div><div class="card"><b>Explainable and interpretable</b><span>People can understand how it works and what its outputs mean in context.</span></div><div class="card"><b>Privacy-enhanced</b><span>Protects autonomy, identity and dignity and limits intrusive data use.</span></div><div class="card"><b>Fair, with harmful bias managed</b><span>Addresses equality and equity and reduces harmful bias and discrimination.</span></div></div><h2 class="sec">Generative AI Profile (NIST AI 600-1): 12 risks</h2><p class="lead">Published July 2024 as a companion to the AI RMF. It names twelve risks unique to or made worse by generative AI and suggests actions mapped to the Govern, Map, Measure and Manage subcategories.</p><table><thead><tr><th>Risk</th><th>What it means</th></tr></thead><tbody><tr><td>CBRN information or capabilities</td><td>Easier access to information or capabilities related to chemical, biological, radiological or nuclear weapons and other dangerous materials.</td></tr><tr><td>Confabulation</td><td>Confidently stated but false content, often called hallucination.</td></tr><tr><td>Dangerous, violent or hateful content</td><td>Easier production of violent, inciting or hateful content, or recommendations of self-harm or illegal acts.</td></tr><tr><td>Data privacy</td><td>Leakage, unauthorized use or de-anonymization of personal or sensitive data.</td></tr><tr><td>Environmental impacts</td><td>Resource and energy costs of training and operating generative AI.</td></tr><tr><td>Harmful bias and homogenization</td><td>Amplified bias and reduced diversity of outputs.</td></tr><tr><td>Human-AI configuration</td><td>Risks from how people and AI systems interact, such as over-reliance or misplaced trust.</td></tr><tr><td>Information integrity</td><td>Lower barriers to generating and spreading misleading or false content at scale.</td></tr><tr><td>Information security</td><td>Lower barriers to offensive cyber activity, plus new attack surfaces on generative AI systems themselves.</td></tr><tr><td>Intellectual property</td><td>Concerns about copyrighted, trademarked or otherwise protected material in training data and outputs.</td></tr><tr><td>Obscene, degrading or abusive content</td><td>Easier creation of harmful or abusive synthetic content.</td></tr><tr><td>Value chain and component integration</td><td>Risks from third-party data, models and components whose provenance is unclear.</td></tr></tbody></table><h2 class="sec">Related NIST resources</h2><div class="grid2"><div class="card"><b>AI RMF Playbook</b><span>Companion guidance published with the framework.</span></div><div class="card"><b>AI Resource Center (AIRC)</b><span>Launched March 30, 2023 to support implementation and international alignment.</span></div><div class="card"><b>Critical infrastructure profile</b><span>A concept note was released April 7, 2026 for a profile on trustworthy AI in critical infrastructure.</span></div></div><h2 class="sec">Official sources</h2><ul class="src"><li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI Risk Management Framework</a></li><li><a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" target="_blank" rel="noopener noreferrer">AI RMF Core (AI Resource Center)</a></li><li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" target="_blank" rel="noopener noreferrer">NIST AI 100-1: AI RMF 1.0 (PDF)</a></li><li><a href="https://doi.org/10.6028/NIST.AI.600-1" target="_blank" rel="noopener noreferrer">NIST AI 600-1: Generative AI Profile</a></li><li><a href="https://airc.nist.gov/" target="_blank" rel="noopener noreferrer">NIST AI Resource Center</a></li></ul>
+<footer>Aqeel Khan | Cybersecurity | <a href="https://github.com/codewarrior0007" target="_blank" rel="noopener noreferrer">github.com/codewarrior0007</a></footer>
+</div>
+<script>
+(function(){
+  var items=[].slice.call(document.querySelectorAll('details.item'));
+  var q=document.getElementById('q'), cnt=document.getElementById('cnt');
+  var all=document.getElementById('toggle');
+  if(!items.length) return;
+  function apply(){
+    var t=(q?q.value:'').toLowerCase().trim(), n=0;
+    items.forEach(function(d){
+      var m=!t||d.getAttribute('data-text').indexOf(t)!==-1;
+      d.hidden=!m; if(m) n++;
+    });
+    if(cnt) cnt.textContent=n+' of '+items.length+' shown';
+  }
+  if(q) q.addEventListener('input',apply);
+  if(all) all.addEventListener('click',function(){
+    var open=all.getAttribute('data-open')!=='true';
+    items.forEach(function(d){ if(!d.hidden) d.open=open; });
+    all.setAttribute('data-open',open?'true':'false');
+    all.textContent=open?'Collapse all':'Expand all';
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

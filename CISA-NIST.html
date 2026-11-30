@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 Free Official Cybersecurity Guides (CISA &amp; NIST)</title>
+<meta name="description" content="A bookmarkable list of six free, official cybersecurity guides from CISA and NIST, with a progress checklist.">
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --text: #14181f;
+    --muted: #546071;
+    --border: #d9dee6;
+    --accent: #0b5fff;
+    --accent-ink: #ffffff;
+    --nist: #1c6e5a;
+    --cisa: #a4361e;
+    --focus: #0b5fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218;
+      --surface: #171c25;
+      --text: #e8ecf2;
+      --muted: #9aa6b8;
+      --border: #2a3240;
+      --accent: #6aa0ff;
+      --accent-ink: #0b0f16;
+      --nist: #5ec8ad;
+      --cisa: #ff9a80;
+      --focus: #6aa0ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 40px 20px 64px; }
+  header h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.2; margin: 0 0 8px; }
+  header p { margin: 0; color: var(--muted); max-width: 62ch; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center;
+    margin: 28px 0 20px;
+  }
+  .progress { flex: 1 1 220px; }
+  .progress-label { font-size: .875rem; color: var(--muted); margin-bottom: 6px; }
+  .bar { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; }
+  .bar > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  button {
+    font: inherit; font-size: .875rem;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 6px 12px; border-radius: 99px; cursor: pointer;
+  }
+  button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 20px; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px;
+  }
+  .card[hidden] { display: none; }
+  .card.done { opacity: .72; }
+  .num {
+    grid-row: span 3; width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 700;
+    border: 2px solid var(--border); color: var(--muted);
+  }
+  .tag {
+    display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; margin-right: 8px;
+  }
+  .tag.nist { color: var(--nist); }
+  .tag.cisa { color: var(--cisa); }
+  .card h2 { font-size: 1.15rem; margin: 0; line-height: 1.3; }
+  .card p { margin: 0; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 6px; }
+  .open {
+    background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600;
+    padding: 7px 14px; border-radius: 8px; font-size: .9rem;
+  }
+  .url { font-size: .8rem; color: var(--muted); word-break: break-all; }
+  label.check { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; cursor: pointer; }
+  label.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .pick {
+    margin-top: 28px; padding: 16px 20px; border-radius: 12px;
+    border: 1px dashed var(--border); color: var(--muted);
+  }
+  .pick strong { color: var(--text); }
+  footer {
+    margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--border);
+    text-align: center; font-size: .9rem; font-weight: 600; color: var(--muted);
+  }
+  a { color: var(--accent); }
+  @media (max-width: 520px) {
+    .card { grid-template-columns: 1fr; }
+    .num { grid-row: auto; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    .toolbar, .actions .open, label.check { display: none; }
+    .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>6 Free Official Cybersecurity Guides</h1>
+    <p>Strong security fundamentals don't require a paid course. Here are six free, official references from CISA and NIST that are worth bookmarking. Choose one and spend half an hour with it this weekend.</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="progress">
+      <div class="progress-label" id="progress-label" aria-live="polite">0 of 6 reviewed</div>
+      <div class="bar" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="bar"><span id="bar-fill"></span></div>
+    </div>
+    <div class="filters" role="group" aria-label="Filter guides">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="nist" aria-pressed="false">NIST</button>
+      <button type="button" data-filter="cisa" aria-pressed="false">CISA</button>
+      <button type="button" data-filter="todo" aria-pressed="false">Not yet reviewed</button>
+    </div>
+  </div>
+
+  <ol id="list">
+    <li class="card" data-id="csf" data-org="nist">
+      <span class="num" aria-hidden="true">1</span>
+      <h2><span class="tag nist">NIST</span>Cybersecurity Framework 2.0</h2>
+      <p>The basic official guide to how an organization can think about cyber risk, and a good starting point for leaders.</p>
+      <div class="actions">
+        <a class="open" href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer">Open guide<span class="sr"> (opens in new tab)</span></a>
+        <label class="check"><input type="checkbox"> Reviewed</label>
+        <span class="url">nist.gov/cyberframework</span>
+      </div>
+    </li>
+
+    <li class="card" data-id="cpg" data-org="cisa">
+      <span class="num" aria-hidden="true">2</span>
+      <h2><span class="tag cisa">CISA</span>Cybersecurity Performance Goals 2.0</h2>
+      <p>A short list of high-priority practices, written for organizations of all sizes.</p>
+      <div class="actions">
+        <a class="open" href="https://www.cisa.gov/cpg" target="_blank" rel="noopener noreferrer">Open guide<span class="sr"> (opens in new tab)</span></a>
+        <label class="check"><input type="checkbox"> Reviewed</label>
+        <span class="url">cisa.gov/cpg</span>
+      </div>
+    </li>
+
+    <li class="card" data-id="kev" data-org="cisa">
+      <span class="num" aria-hidden="true">3</span>
+      <h2><span class="tag cisa">CISA</span>Known Exploited Vulnerabilities (KEV) Catalog</h2>
+      <p>The official list of security flaws already being used in attacks, helpful when you have to decide what to fix first. Also available as CSV and JSON.</p>
+      <div class="actions">
+        <a class="open" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">Open catalog<span class="sr"> (opens in new tab)</span></a>
+        <label class="check"><input type="checkbox"> Reviewed</label>
+        <span class="url">cisa.gov/known-exploited-vulnerabilities-catalog</span>
+      </div>
+    </li>
+
+    <li class="card" data-id="essentials" data-org="cisa">
+      <span class="num" aria-hidden="true">4</span>
+      <h2><span class="tag cisa">CISA</span>Cyber Essentials</h2>
+      <p>A short starter guide for leaders, especially in smaller organizations.</p>
+      <div class="actions">
+        <a class="open" href="https://www.cisa.gov/cyber-essentials" target="_blank" rel="noopener noreferrer">Open guide<span class="sr"> (opens in new tab)</span></a>
+        <label class="check"><input type="checkbox"> Reviewed</label>
+        <span class="url">cisa.gov/cyber-essentials</span>
+      </div>
+    </li>
+
+    <li class="card" data-id="ir" data-org="nist">
+      <span class="num" aria-hidden="true">5</span>
+      <h2><span class="tag nist">NIST</span>SP 800-61 Revision 3: Incident Response</h2>
+      <p>Official advice on how to plan for a cyber incident and how to handle one if it happens. Published April 2025; it supersedes Revision 2.</p>
+      <div class="actions">
+        <a class="open" href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" target="_blank" rel="noopener noreferrer">Open publication<span class="sr"> (opens in new tab)</span></a>
+        <label class="check"><input type="checkbox"> Reviewed</label>
+        <span class="url">csrc.nist.gov/pubs/sp/800/61/r3/final</span>
+      </div>
+    </li>
+
+    <li class="card" data-id="smb" data-org="cisa">
+      <span class="num" aria-hidden="true">6</span>
+      <h2><span class="tag cisa">CISA</span>Cyber Guidance for Small Businesses</h2>
+      <p>Practical advice if you don't have a large security team.</p>
+      <div class="actions">
+        <a class="open" href="https://www.cisa.gov/small-business" target="_blank" rel="noopener noreferrer">Open guide<span class="sr"> (opens in new tab)</span></a>
+        <label class="check"><input type="checkbox"> Reviewed</label>
+        <span class="url">cisa.gov/small-business</span>
+      </div>
+    </li>
+  </ol>
+
+  <div class="pick" id="pick" hidden></div>
+
+  <footer>Aqeel Khan | Cybersecurity</footer>
+
+</div>
+
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+<script>
+(function () {
+  var KEY = "free-cyber-guides:reviewed";
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  var label = document.getElementById("progress-label");
+  var fill = document.getElementById("bar-fill");
+  var bar = document.getElementById("bar");
+  var pick = document.getElementById("pick");
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
+  var filter = "all";
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; }
+  }
+  function save(ids) {
+    try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) { /* storage unavailable */ }
+  }
+
+  var done = load();
+
+  function render() {
+    var count = 0, firstTodo = null;
+    cards.forEach(function (c) {
+      var id = c.getAttribute("data-id");
+      var isDone = done.indexOf(id) !== -1;
+      c.classList.toggle("done", isDone);
+      c.querySelector("input").checked = isDone;
+      if (isDone) count++; else if (!firstTodo) firstTodo = c;
+      var org = c.getAttribute("data-org");
+      var show = filter === "all" || filter === org || (filter === "todo" && !isDone);
+      c.hidden = !show;
+    });
+    label.textContent = count + " of " + cards.length + " reviewed";
+    fill.style.width = (count / cards.length * 100) + "%";
+    bar.setAttribute("aria-valuenow", count);
+    if (firstTodo) {
+      pick.hidden = false;
+      pick.innerHTML = "";
+      var s = document.createElement("strong");
+      s.textContent = "Next up: ";
+      pick.appendChild(s);
+      pick.appendChild(document.createTextNode(firstTodo.querySelector("h2").textContent.replace(/^(NIST|CISA)/, "") + " (about 30 minutes)."));
+    } else {
+      pick.hidden = false;
+      pick.textContent = "All six reviewed. Nice work.";
+    }
+  }
+
+  cards.forEach(function (c) {
+    c.querySelector("input").addEventListener("change", function (e) {
+      var id = c.getAttribute("data-id");
+      var i = done.indexOf(id);
+      if (e.target.checked && i === -1) done.push(id);
+      if (!e.target.checked && i !== -1) done.splice(i, 1);
+      save(done);
+      render();
+    });
+  });
+
+  filterBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      filter = b.getAttribute("data-filter");
+      filterBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
